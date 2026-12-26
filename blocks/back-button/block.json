@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "back-button-widget/back-button",
+	"title": "Back Button",
+	"category": "widgets",
+	"icon": "undo",
+	"description": "A button that takes visitors back to the page they came from.",
+	"keywords": [ "back", "go back", "previous page" ],
+	"textdomain": "back-button-widget",
+	"attributes": {
+		"label": { "type": "string", "default": "" },
+		"type": { "type": "string", "enum": [ "input", "simple" ], "default": "input" },
+		"textAlign": { "type": "string", "enum": [ "", "left", "center", "right" ], "default": "" },
+		"color": { "type": "string", "default": "" },
+		"background": { "type": "string", "default": "" },
+		"fallback": { "type": "string", "default": "" }
+	},
+	"supports": { "html": false },
+	"editorScript": "alg-back-button-block"
+}

@@ -1,0 +1,393 @@
+/**
+ * Back Button Widget - Settings page.
+ *
+ * Loaded on the plugin's own page only.
+ *
+ * @version 2.0.0
+ * @since   2.0.0
+ *
+ * @author WPFactory
+ */
+
+.alg-bbw {
+	--alg-bbw-accent: var(--wp-admin-theme-color, #2271b1);
+	--alg-bbw-line: #e0e0e0;
+	max-width: 1000px;
+}
+
+/* The bar at the top: as wide as the page, right under the admin bar. */
+.alg-bbw-header {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin-inline-start: -20px;
+	padding: 14px 22px;
+	border-bottom: 1px solid #e0e0e0;
+	background: #fff;
+}
+
+.alg-bbw-header img {
+	flex: none;
+	width: 40px;
+	height: 40px;
+}
+
+.alg-bbw-header__name {
+	flex: 1;
+	min-width: 0;
+}
+
+.alg-bbw-header__name h1,
+.alg-bbw-header__name a {
+	display: block;
+	margin: 0;
+	padding: 0;
+	color: #1d2327;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.4;
+	text-decoration: none;
+}
+
+.alg-bbw-header__name a:hover {
+	color: var(--wp-admin-theme-color, #2271b1);
+}
+
+.alg-bbw-header__name span {
+	display: block;
+	color: #646970;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.alg-bbw-header__links {
+	display: flex;
+	flex: none;
+	gap: 20px;
+}
+
+.alg-bbw-header__links a {
+	text-decoration: none;
+}
+
+.alg-bbw-header__links a:hover {
+	text-decoration: underline;
+}
+
+.update-nag ~ .alg-bbw-header {
+	margin-top: 15px;
+}
+
+.alg-bbw-header + .alg-bbw {
+	margin-top: 20px;
+}
+
+@media screen and (max-width: 782px) {
+
+	.alg-bbw-header {
+		flex-wrap: wrap;
+		margin-inline-start: -10px;
+		padding: 12px 10px;
+	}
+
+	.alg-bbw-header__links {
+		box-sizing: border-box;
+		flex-basis: 100%;
+		padding-inline-start: 54px;
+	}
+}
+
+/* Cards. */
+.alg-bbw-card {
+	margin: 0 0 20px;
+	border: 1px solid var(--alg-bbw-line);
+	border-radius: 8px;
+	background: #fff;
+}
+
+.alg-bbw-card__head {
+	padding: 16px 24px;
+	border-bottom: 1px solid var(--alg-bbw-line);
+}
+
+.alg-bbw-card__head h2 {
+	margin: 0;
+	font-size: 15px;
+	line-height: 1.4;
+}
+
+.alg-bbw-card__head p {
+	max-width: 760px;
+	margin: 6px 0 0;
+	color: #50575e;
+}
+
+.alg-bbw-card .form-table {
+	margin: 0;
+}
+
+.alg-bbw-card .form-table th {
+	width: 220px;
+	padding: 18px 16px 18px 24px;
+	font-weight: 500;
+}
+
+.alg-bbw-card .form-table td {
+	padding: 14px 24px 14px 0;
+}
+
+.alg-bbw-card .form-table tr + tr > * {
+	border-top: 1px solid #f0f0f0;
+}
+
+.alg-bbw-card .form-table p.description {
+	margin: 6px 0 0;
+	font-size: 13px;
+}
+
+/* Options that are only in Pro. */
+.alg-bbw .alg-bbw-pro-badge {
+	display: inline-block;
+	margin-inline-start: 6px;
+	padding: 0 8px;
+	border-radius: 10px;
+	background: var(--alg-bbw-accent);
+	color: #fff;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 18px;
+	text-decoration: none;
+	vertical-align: 1px;
+}
+
+.alg-bbw-card.is-pro {
+	border-color: var(--alg-bbw-accent);
+}
+
+.alg-bbw-card.is-pro .alg-bbw-card__head {
+	border-radius: 7px 7px 0 0;
+	background: #f0f6fc;
+	background: color-mix(in srgb, var(--alg-bbw-accent) 7%, #fff);
+}
+
+.alg-bbw-card__head:has(.alg-bbw-pro-button) {
+	position: relative;
+	padding-inline-end: 190px;
+}
+
+.alg-bbw-card__head .alg-bbw-pro-button {
+	position: absolute;
+	top: 10px;
+	inset-inline-end: 24px;
+	min-height: 32px;
+	line-height: 30px;
+}
+
+/* A box next to the settings. */
+.alg-bbw:has(.has-pro-box) {
+	max-width: 1320px;
+}
+
+.alg-bbw-layout.has-pro-box {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 280px;
+	gap: 20px;
+	align-items: start;
+}
+
+.alg-bbw-layout.has-pro-box > form {
+	grid-row: 1;
+	grid-column: 1;
+	min-width: 0;
+}
+
+.alg-bbw-pro-box {
+	position: sticky;
+	top: 52px;
+	grid-row: 1;
+	grid-column: 2;
+	padding: 20px 24px 24px;
+	border-top: 4px solid var(--alg-bbw-accent);
+}
+
+.alg-bbw-pro-box h2 {
+	margin: 0 0 12px;
+	font-size: 16px;
+}
+
+.alg-bbw-pro-box ul {
+	margin: 0 0 16px;
+}
+
+.alg-bbw-pro-box li {
+	position: relative;
+	margin: 0 0 10px;
+	padding-inline-start: 24px;
+	line-height: 1.45;
+}
+
+.alg-bbw-pro-box li::before {
+	content: "\f147";
+	position: absolute;
+	top: 0;
+	inset-inline-start: 0;
+	color: var(--alg-bbw-accent);
+	font: 20px/1 dashicons;
+}
+
+@media screen and (max-width: 1200px) {
+
+	.alg-bbw-layout.has-pro-box {
+		display: block;
+	}
+
+	.alg-bbw-pro-box {
+		position: static;
+	}
+
+	.alg-bbw-pro-box ul {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		column-gap: 24px;
+	}
+}
+
+/* Fields. */
+.alg-bbw .regular-text {
+	width: 100%;
+	max-width: 460px;
+}
+
+/* Lists of menus. */
+.alg-bbw .form-table td fieldset label {
+	display: block;
+	margin: 0 0 6px !important;
+}
+
+/* An example to copy. */
+.alg-bbw-card__head pre {
+	margin: 12px 0 0;
+	padding: 10px 12px;
+	border-radius: 4px;
+	background: #f0f0f1;
+	color: #1d2327;
+	white-space: pre-wrap;
+}
+
+.alg-bbw code {
+	overflow-wrap: anywhere;
+}
+
+.alg-bbw-card__head:last-child {
+	border-bottom: 0;
+}
+
+/* Yes or no. It is a normal checkbox. */
+.alg-bbw input[type="checkbox"].alg-bbw-switch {
+	position: relative;
+	box-sizing: border-box;
+	width: 36px;
+	min-width: 36px;
+	height: 20px;
+	margin: 4px 0;
+	border: 1px solid #757575;
+	border-radius: 10px;
+	background: #fff;
+	box-shadow: none;
+	transition: background-color 0.15s, border-color 0.15s;
+}
+
+.alg-bbw input[type="checkbox"].alg-bbw-switch::before {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	float: none;
+	width: 12px;
+	height: 12px;
+	margin: 0;
+	border-radius: 50%;
+	background: #757575;
+	transition: transform 0.15s;
+}
+
+.alg-bbw input[type="checkbox"].alg-bbw-switch:checked {
+	border-color: var(--alg-bbw-accent);
+	background: var(--alg-bbw-accent);
+}
+
+.alg-bbw input[type="checkbox"].alg-bbw-switch:checked::before {
+	background: #fff;
+	transform: translateX(16px);
+}
+
+.rtl .alg-bbw input[type="checkbox"].alg-bbw-switch::before {
+	right: 3px;
+	left: auto;
+}
+
+.rtl .alg-bbw input[type="checkbox"].alg-bbw-switch:checked::before {
+	transform: translateX(-16px);
+}
+
+.alg-bbw input[type="checkbox"].alg-bbw-switch:focus-visible {
+	outline: 2px solid var(--alg-bbw-accent);
+	outline-offset: 2px;
+}
+
+.alg-bbw input[type="checkbox"].alg-bbw-switch:disabled {
+	opacity: 0.45;
+}
+
+/* Buttons that stay in view. */
+.alg-bbw .alg-bbw-actions {
+	position: sticky;
+	z-index: 10;
+	bottom: 0;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 12px 0;
+	background: #f0f0f1;
+	box-shadow: 0 -1px 0 var(--alg-bbw-line);
+}
+
+.alg-bbw .alg-bbw-actions .button {
+	margin: 0;
+}
+
+@media screen and (max-width: 782px) {
+
+	.alg-bbw-card__head {
+		padding: 14px 16px;
+	}
+
+	.alg-bbw-card .form-table th {
+		width: auto;
+		padding: 14px 16px 4px;
+	}
+
+	.alg-bbw-card .form-table td {
+		padding: 4px 16px 14px;
+	}
+
+	.alg-bbw-card .form-table tr > td {
+		border-top: 0 !important;
+	}
+
+	.alg-bbw-card__head:has(.alg-bbw-pro-button) {
+		padding-inline-end: 16px;
+	}
+
+	.alg-bbw-card__head .alg-bbw-pro-button {
+		position: static;
+		margin-top: 10px;
+	}
+
+	.alg-bbw-pro-box ul {
+		display: block;
+	}
+
+}

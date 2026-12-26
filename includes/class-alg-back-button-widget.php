@@ -2,7 +2,7 @@
 /**
  * Back Button Widget - Main Class.
  *
- * @version 1.8.0
+ * @version 2.0.0
  * @since   1.0.0
  *
  * @author WPFactory
@@ -90,6 +90,9 @@ if ( ! class_exists( 'Alg_Back_Button_Widget' ) ) :
 
 			// Fontawesome.
 			add_action( 'wp_enqueue_scripts', array( $this, 'fontawesome' ) );
+
+			// No earlier page.
+			add_action( 'wp_enqueue_scripts', array( $this, 'fallback_script' ) );
 		}
 
 		/**
@@ -119,6 +122,33 @@ if ( ! class_exists( 'Alg_Back_Button_Widget' ) ) :
 		}
 
 		/**
+		 * Load the "no earlier page" script on all pages, if an address is set for all buttons.
+		 *
+		 * @version 2.0.0
+		 * @since   2.0.0
+		 */
+		public function fallback_script() {
+			$options = get_option( 'alg_back_button', array() );
+			if ( ! empty( $options['fallback_url'] ) ) {
+				alg_back_button_enqueue_script();
+			}
+		}
+
+		/**
+		 * Get asset version. Caches must not serve an older file.
+		 *
+		 * @version 2.0.0
+		 * @since   2.0.0
+		 *
+		 * @param string $file File path, relative to the plugin folder.
+		 *
+		 * @return string
+		 */
+		public function get_asset_version( $file ) {
+			return $this->version . '.' . filemtime( $this->plugin_path() . '/' . $file );
+		}
+
+		/**
 		 * Include required core files used in admin and on the frontend.
 		 *
 		 * @version 1.8.0
@@ -127,6 +157,7 @@ if ( ! class_exists( 'Alg_Back_Button_Widget' ) ) :
 		public function includes() {
 			require_once plugin_dir_path( __FILE__ ) . 'class-alg-back-button-wp-widget.php';
 			require_once plugin_dir_path( __FILE__ ) . 'alg-back-button-functions.php';
+			require_once plugin_dir_path( __FILE__ ) . 'class-alg-back-button-block.php';
 		}
 
 		/**

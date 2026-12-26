@@ -2,7 +2,7 @@
 /**
  * Back Button Widget - Functions.
  *
- * @version 1.8.0
+ * @version 2.0.0
  * @since   1.0.0
  *
  * @author WPFactory
@@ -29,7 +29,7 @@ if ( ! function_exists( 'alg_back_button' ) ) {
 	/**
 	 * Back button function.
 	 *
-	 * @version 1.8.0
+	 * @version 2.0.0
 	 * @since   1.0.0
 	 *
 	 * @param string $label The label for the back button.
@@ -55,6 +55,7 @@ if ( ! function_exists( 'alg_back_button' ) ) {
 			'hide_on_url_param_value' => '',
 			'show_on_url_param'       => '',
 			'show_on_url_param_value' => '',
+			'fallback'                => '',
 		);
 
 		$args = array_replace( $default_args, $args );
@@ -74,6 +75,13 @@ if ( ! function_exists( 'alg_back_button' ) ) {
 			'go(-1)'
 		);
 
+		// Where to go when there is no earlier page.
+		$fallback = esc_url( $args['fallback'], array( 'http', 'https' ) );
+		if ( '' !== $fallback && 'href' !== $args['type'] ) {
+			$fallback = sprintf( ' data-alg-back-fallback="%s"', $fallback );
+			alg_back_button_enqueue_script();
+		}
+
 		switch ( $args['type'] ) {
 
 			case 'href':
@@ -84,23 +92,53 @@ if ( ! function_exists( 'alg_back_button' ) ) {
 
 			case 'simple':
 				return sprintf(
-					'<a href="javascript:history.%s" class="alg_back_button_simple %s" style="%s">%s</a>',
+					'<a href="javascript:history.%s" class="alg_back_button_simple %s" style="%s"%s>%s</a>',
 					$js_function,
 					esc_attr( $args['class'] ),
 					esc_attr( $args['style'] ),
+					$fallback,
 					wp_kses_post( $label )
 				);
 
 			default: // 'input'
 				return sprintf(
-					'<input type="button" value="%s" class="alg_back_button_input %s" style="%s" onclick="window.history.%s" />',
+					'<input type="button" value="%s" class="alg_back_button_input %s" style="%s" onclick="window.history.%s"%s />',
 					esc_attr( $label ),
 					esc_attr( $args['class'] ),
 					esc_attr( $args['style'] ),
-					$js_function
+					$js_function,
+					$fallback
 				);
 
 		}
+	}
+}
+
+if ( ! function_exists( 'alg_back_button_enqueue_script' ) ) {
+	/**
+	 * Enqueue the script that opens another page when there is no earlier page to go back to.
+	 *
+	 * @version 2.0.0
+	 * @since   2.0.0
+	 */
+	function alg_back_button_enqueue_script() {
+		if ( wp_script_is( 'alg-back-button', 'enqueued' ) || wp_script_is( 'alg-back-button', 'done' ) ) {
+			return;
+		}
+		$options = get_option( 'alg_back_button', array() );
+		$url     = ( ! empty( $options['fallback_url'] ) ? $options['fallback_url'] : '' );
+		wp_enqueue_script(
+			'alg-back-button',
+			alg_back_button_widget()->plugin_url() . '/assets/js/alg-back-button.js',
+			array(),
+			alg_back_button_widget()->get_asset_version( 'assets/js/alg-back-button.js' ),
+			true
+		);
+		wp_add_inline_script(
+			'alg-back-button',
+			'window.algBackButton = ' . wp_json_encode( array( 'fallback' => esc_url_raw( $url ) ) ) . ';',
+			'before'
+		);
 	}
 }
 
@@ -108,7 +146,7 @@ if ( ! function_exists( 'alg_back_button_shortcode' ) ) {
 	/**
 	 * Back button shortcode function.
 	 *
-	 * @version 1.8.0
+	 * @version 2.0.0
 	 * @since   1.0.0
 	 *
 	 * @param array $atts Shortcode attributes.
@@ -134,6 +172,7 @@ if ( ! function_exists( 'alg_back_button_shortcode' ) ) {
 			'fa_template'             => '%icon%',
 			'before'                  => '',
 			'after'                   => '',
+			'fallback'                => '', // e.g., `/shop/`.
 		);
 
 		$atts = shortcode_atts( $defaults, $atts, 'alg_back_button' );
@@ -250,7 +289,7 @@ if ( ! function_exists( 'alg_back_button_get_allowed_html_frontend' ) ) {
 	 *
 	 * @return array Allowed HTML tags and attributes for frontend.
 	 *
-	 * @version 1.8.0
+	 * @version 2.0.0
 	 * @since   1.8.0
 	 */
 	function alg_back_button_get_allowed_html_frontend() {
@@ -262,6 +301,7 @@ if ( ! function_exists( 'alg_back_button_get_allowed_html_frontend' ) ) {
 			'type'    => true,
 			'value'   => true,
 			'onclick' => true,
+			'data-*'  => true,
 		);
 
 		return $allowed_html;
@@ -274,7 +314,7 @@ if ( ! function_exists( 'alg_back_button_get_allowed_html_backend' ) ) {
 	 *
 	 * @return array Allowed HTML tags and attributes for backend.
 	 *
-	 * @version 1.8.0
+	 * @version 2.0.0
 	 * @since   1.8.0
 	 */
 	function alg_back_button_get_allowed_html_backend() {
@@ -297,6 +337,7 @@ if ( ! function_exists( 'alg_back_button_get_allowed_html_backend' ) ) {
 		);
 
 		$allowed_html['input'] = array(
+			'checked'  => true,
 			'class'    => true,
 			'style'    => true,
 			'type'     => true,

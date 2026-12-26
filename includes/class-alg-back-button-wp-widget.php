@@ -2,7 +2,7 @@
 /**
  * Back Button Widget - WP Widget.
  *
- * @version 1.8.0
+ * @version 2.0.0
  * @since   1.0.0
  *
  * @author WPFactory
@@ -17,7 +17,7 @@ if ( ! class_exists( 'Alg_Back_Button_WP_Widget' ) ) :
 	/**
 	 * Alg_Back_Button_WP_Widget class.
 	 *
-	 * @version 1.6.7
+	 * @version 2.0.0
 	 * @since   1.0.0
 	 */
 	class Alg_Back_Button_WP_Widget extends WP_Widget {
@@ -43,15 +43,24 @@ if ( ! class_exists( 'Alg_Back_Button_WP_Widget' ) ) :
 		/**
 		 * Outputs the content of the widget.
 		 *
-		 * @version 1.8.0
+		 * @version 2.0.0
 		 * @since   1.0.0
 		 *
 		 * @param array $args Arguments.
 		 * @param array $instance Instance.
-		 *
-		 * @todo (dev) Hide title on empty content, e.g., when "hide on front page".
 		 */
 		public function widget( $args, $instance ) {
+			// A widget that was not saved yet has no options.
+			$instance = array_replace(
+				array_map(
+					function ( $field ) {
+						return $field['default'];
+					},
+					$this->get_widget_option_fields()
+				),
+				(array) $instance
+			);
+
 			// Prepare function args.
 			$function_args            = $instance;
 			$function_args['label']   = $instance['button_label'];
@@ -59,6 +68,12 @@ if ( ! class_exists( 'Alg_Back_Button_WP_Widget' ) ) :
 			$function_args['style']   = $instance['button_style'];
 			$function_args['type']    = $instance['button_type'];
 			$function_args['js_func'] = $instance['button_js_func'];
+
+			// Button.
+			$button = alg_back_button( $function_args['label'], $function_args );
+			if ( '' === $button && '' === trim( $instance['before_button'] . $instance['after_button'] ) ) {
+				return; // The button is hidden here: do not leave the title alone.
+			}
 
 			// HTML.
 			$html  = '';
@@ -72,7 +87,7 @@ if ( ! class_exists( 'Alg_Back_Button_WP_Widget' ) ) :
 			}
 			$html .= (
 				$instance['before_button'] .
-				alg_back_button( $function_args['label'], $function_args ) .
+				$button .
 				$instance['after_button']
 			);
 			$html .= $args['after_widget'];
@@ -86,10 +101,16 @@ if ( ! class_exists( 'Alg_Back_Button_WP_Widget' ) ) :
 		/**
 		 * Get widget option fields.
 		 *
-		 * @version 1.6.7
+		 * @version 2.0.0
 		 * @since   1.0.0
 		 */
 		public function get_widget_option_fields() {
+			$pro_note = sprintf(
+				/* Translators: %s: Link to the Pro version. */
+				__( 'You will need %s to use this option.', 'back-button-widget' ),
+				'<a target="_blank" href="https://wpfactory.com/item/back-button-widget-wordpress-plugin/">Back Button Widget Pro</a>'
+			);
+
 			return array(
 				'title'                   => array(
 					'title'   => __( 'Title', 'back-button-widget' ),
@@ -153,7 +174,7 @@ if ( ! class_exists( 'Alg_Back_Button_WP_Widget' ) ) :
 					),
 					'desc'        => apply_filters(
 						'alg_back_button_widget_settings',
-						'You will need <a target="_blank" href="https://wpfactory.com/item/back-button-widget-wordpress-plugin/">Back Button Widget Pro</a> plugin to use this option.'
+						$pro_note
 					),
 					'custom_atts' => apply_filters( 'alg_back_button_widget_settings', 'disabled' ),
 				),
@@ -169,7 +190,7 @@ if ( ! class_exists( 'Alg_Back_Button_WP_Widget' ) ) :
 					'type'        => 'text',
 					'desc'        => __( 'Param value', 'back-button-widget' ) . apply_filters(
 						'alg_back_button_widget_settings',
-						'<br>You will need <a target="_blank" href="https://wpfactory.com/item/back-button-widget-wordpress-plugin/">Back Button Widget Pro</a> plugin to use this option.'
+						'<br>' . $pro_note
 					),
 					'custom_atts' => apply_filters( 'alg_back_button_widget_settings', 'disabled' ),
 				),
@@ -254,7 +275,7 @@ if ( ! class_exists( 'Alg_Back_Button_WP_Widget' ) ) :
 		/**
 		 * Processing widget options on save.
 		 *
-		 * @version 1.0.0
+		 * @version 2.0.0
 		 * @since   1.0.0
 		 *
 		 * @param array $new_instance The new options.
@@ -264,6 +285,8 @@ if ( ! class_exists( 'Alg_Back_Button_WP_Widget' ) ) :
 			foreach ( $this->get_widget_option_fields() as $id => $widget_option_field ) {
 				if ( empty( $new_instance[ $id ] ) ) {
 					$new_instance[ $id ] = $widget_option_field['default'];
+				} elseif ( ! current_user_can( 'unfiltered_html' ) ) {
+					$new_instance[ $id ] = wp_kses_post( $new_instance[ $id ] );
 				}
 			}
 			return $new_instance;

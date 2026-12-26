@@ -1,125 +1,116 @@
 === Back Button Widget ===
 Contributors: wpcodefactory, anbinder, karzin, omardabbas
-Tags: back button widget, back button, back, go back
-Requires at least: 4.4
-Tested up to: 7.1
-Stable tag: 1.8.0
+Tags: back button, go back, back button block, previous page, back button widget
+Requires at least: 5.6
+Tested up to: 7.2
+Requires PHP: 7.2
+Stable tag: 2.0.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-A simple & customizable back button, add it to any WordPress page using shortcode or widget for enhanced user navigation and site accessibility.
+Add a back button that takes visitors to the page they came from, with a block, a widget or a shortcode.
 
 == Description ==
 
-> “GREAT! WORKS PERFECT AND WONDERFUL SUPPORT: I needed a simple way to allow my clients to go back (BACK TO RESULTS) using my IDX real estate pages. The Back Button worked perfect and was easy to use. The Developer also was very kind to provide me with some additional code to match the rest of my web site colors.” – ⭐⭐⭐⭐⭐ [norwood451](https://wordpress.org/support/topic/great-works-perfect-and-wonderful-support/)
+Add a "Back" button to any page of your site. Visitors click it and return to the page they came from: search results, a product list, a category, a blog.
 
 [Main Page](https://wpfactory.com/item/back-button-widget-wordpress-plugin/?utm_source=wporg&utm_medium=organic&utm_campaign=readme "Main Page") | [Support Forum](https://wpfactory.com/support/item/back-button-widget-wordpress-plugin/?utm_source=wporg&utm_medium=organic&utm_campaign=readme "Support Forum") | [Documentation & How to](https://wpfactory.com/docs/back-button-widget-wordpress-plugin/?utm_source=wporg&utm_medium=organic&utm_campaign=readme "Documentation & How to")
 
-Navigating through a website should be smooth sailing, right?
+= Free version =
 
-Well, that's where our Back Button plugin steps in. It's all about simplicity and convenience. With just a shortcode or widget, users can add a customizable Back button to their WordPress site, a simple & handy tool for improving navigation and enhancing the user experience, making it smooth for visitors to explore your content and navigate your site easily.
+* **Block:** add the "Back Button" block in the block editor or the Site Editor. Set the label, the alignment and the colors.
+* **Widget:** add the button to a sidebar, header or footer, with a title and text before and after it.
+* **Shortcode:** `[alg_back_button label="Go back"]` anywhere on your site, or `echo alg_back_button( 'Back' );` in PHP.
+* **Button or simple text,** with your own CSS class and style.
+* **Visitors with no earlier page:** visitors who come from a search engine, an email or a new tab have nothing to go back to on your site. Choose the page the button opens for them.
+* **Icons:** `[alg_back_button fa="fas fa-angle-double-left"]`. Font Awesome can be loaded from your own site.
+* **Languages:** another label for each language, for sites with WPML or Polylang.
 
-## 🚀 Main Features: FREE Version##
+= Pro version =
 
-### 🚀 Add Back Button Using WordPress Widget ###
+[Back Button Widget Pro](https://wpfactory.com/item/back-button-widget-wordpress-plugin/?utm_source=wporg&utm_medium=organic&utm_campaign=readme) adds:
 
-As simple as it sounds, you can add & customize your back button with WP Widget, whenever they are supported on your theme (sidebar, header, footer, menu, WooCommerce sidebar, etc).
+* **Menus:** add the button to your menu locations or to selected menus.
+* **Floating button:** a button that stays in view on every page. Choose the corner and the distance from the edges.
+* **Hide rules:** hide the button on the front page, for visitors with no earlier page, or by a parameter in the page address.
 
-It comes with multiple options to customize the appearance of your Back button widget:
+= What users say =
 
-* Give it a unique title
-* Add text before button
-* Add text after button
-* Change button text (label)
-* Give it a class name (to customize it your own)
-* Change button style (color) using simple HTML styling options
-* Select to make the button type to be a button or simple text
-* Select button JavaScript function to be "back" or "go(-1)"
+> "GREAT! WORKS PERFECT AND WONDERFUL SUPPORT: I needed a simple way to allow my clients to go back (BACK TO RESULTS) using my IDX real estate pages. The Back Button worked perfect and was easy to use." [norwood451](https://wordpress.org/support/topic/great-works-perfect-and-wonderful-support/)
 
-### 🚀 Add Back Button Using Shortcode or PHP Function ###
+> "This is a "must have" plugin for every WordPress site, thanks to the developer for creating this plugin, and for providing excellent and fast support." [carsten-lund](https://wordpress.org/support/topic/great-plugin-with-excellent-support-93/)
 
-If you're more into customizing the button through shortcode, the plugin allows adding the button by using `[alg_back_button]` or `echo alg_back_button( 'Back' );` PHP function.
+== Frequently Asked Questions ==
 
-### 🚀 Font Awesome Support ###
+= I use a block theme. Where is the widget? =
 
-You can include any icon in your back button using simple addition to the shortcode, like `[alg_back_button fa="fas fa-angle-double-left"]`
+Block themes have no widget areas. Add the "Back Button" block instead, on a page or in a template in the Site Editor.
 
-___
-## ❤️ User Testimonials: See What Others Are Saying!##
+= What happens when a visitor comes from Google? =
 
-> “Great plugin with excellent support: This is a “must have” plugin for every WordPress site, thanks to the developer for creating this plugin, and for providing excellent and fast support.” – ⭐⭐⭐⭐⭐ [carsten-lund](https://wordpress.org/support/topic/great-plugin-with-excellent-support-93/)
+The button works like the back button of the browser, so it returns to Google. To keep visitors on your site, go to "WPFactory > Back Button" and fill in "Open this page instead".
 
-> “Great Plugin!!!: I had a slight issue that was mainly my own error, but the author responded very quickly and all was resolved on this wonderfully simple and very useful plugin.” – ⭐⭐⭐⭐⭐ [kastenmeier](https://wordpress.org/support/topic/great-plugin-27772/)
+= How do I change the color? =
 
-> “Great plugin with excellent support: This is a “must have” plugin for every WordPress site, thanks to the developer for creating this plugin, and for providing excellent and fast support.” – ⭐⭐⭐⭐⭐ [carsten-lund](https://wordpress.org/support/topic/great-plugin-with-excellent-support-93/)
+In the block, use the color settings. In the shortcode, use the style: `[alg_back_button style="color:white;background-color:black;"]`.
 
-> “Awesome plugin: It just works perfect!” – ⭐⭐⭐⭐⭐ [anticosti](https://wordpress.org/support/topic/awesome-plugin-4434/)
+= My icon shows as an empty box =
 
-## 🏆 Do More: PRO Version##
+Go to "WPFactory > Back Button" and turn on "Font Awesome > Load".
 
-The premium version of [Back Button Widget](https://wpfactory.com/item/back-button-widget-wordpress-plugin/?utm_source=wporg&utm_medium=organic&utm_campaign=readme) plugin comes with more features, like:
+= Can I use an arrow without Font Awesome? =
 
-### 🏆 Add Back Button to WordPress Menus ###
+Yes: `[alg_back_button label="&larr; Back"]`.
 
-You can add the back button to any menu location (based on your theme options) or your own menus that you've created.
-The options allow you to customize the button & item template for the back button
+== Screenshots ==
 
-### 🏆 Add Back Button as Floating Button ###
-
-Add the back function as a floating button anywhere on your page, select from bottom (right & left), and top (right & left) locations where the button should appear.
-
-This comes with basic CSS options to change horizontal & vertical margins.
-
-___
-## 💯 Why WPFactory?##
-
-* **Experience You Can Trust:** Over a decade in the business
-* **Wide Plugin Selection:** Offering 65+ unique and powerful plugins
-* **Highly-Rated Support:** Backed by hundreds of 5-star reviews
-* **Expert Team:** Dedicated developers and technical support at your service
-
-___
-## What's Next? Discover More Plugins by WPFactory ##
-
-WPFactory has a diverse range of plugins tailored to enhance your experience:
-
-* [**Rename Media Files: Improve Your WordPress SEO**](https://wpfactory.com/item/file-renaming-on-upload-wordpress-plugin/ "**Rename Media Files: Improve Your WordPress SEO**"): Enhance SEO and organize media effortlessly with Rename Media Files WordPress Plugin. Fix upload issues, sanitize & optimize filenames, and improve SEO seamlessly. (**[Free version](https://wordpress.org/plugins/file-renaming-on-upload/ "Free version")**)
-
-* [**Download Plugins and Themes from WordPress**](https://wpfactory.com/item/download-plugins-and-themes-from-dashboard-wordpress-plugin/?utm_source=wporg&utm_medium=organic&utm_campaign=readme "**Download Plugins and Themes from WordPress**"): Download installed plugins and themes in ZIP files directly from your WordPress admin dashboard, download any or all plugins & themes without FTP or cPanel access (**[Free version](https://wordpress.org/plugins/download-plugins-dashboard/ "Free version")**)
-
-* [**Slugs Manager: Delete Old Permalinks from WordPress Database**](https://wpfactory.com/item/slugs-manager-wordpress-plugin/?utm_source=wporg&utm_medium=organic&utm_campaign=readme "**Slugs Manager: Delete Old Permalinks from WordPress Database**"): Scan & remove old or outdated slugs (permalinks) in Wordpress, keep your database optimized & your URLs SEO-friendly (**[Free version](https://wordpress.org/plugins/remove-old-slugspermalinks/ "Free version")**)
-
-* [**Automated Order Status Controller for WooCommerce**](https://wpfactory.com/item/order-status-rules-for-woocommerce/?utm_source=wporg&utm_medium=organic&utm_campaign=readme "**Automated Order Status Controller for WooCommerce**"): Change order statuses programmatically based on a wide range of conditions, like time intervals, user roles and more! (**[Free version](https://wordpress.org/plugins/order-status-rules-for-woocommerce/ "Free version")**)
-
-* [**Custom Order Status for WooCommerce**](https://wpfactory.com/item/order-status-for-woocommerce/?utm_source=wporg&utm_medium=organic&utm_campaign=readme "**Custom Order Status for WooCommerce**"): Create & manage unlimited number of custom statuses, to reflect your business desires & needs. (**[Free version](https://wordpress.org/plugins/order-status-for-woocommerce/ "Free version")**)
-
-* [**Free Shipping Amount Label & Progress Bar for WooCommerce**](https://wpfactory.com/item/amount-left-free-shipping-woocommerce/?utm_source=wporg&utm_medium=organic&utm_campaign=readme "**Free Shipping Amount Label & Progress Bar for WooCommerce**"): Encourage higher spending by offering free shipping based on amount, with a progress bar for customers. (**[Free version](https://wordpress.org/plugins/amount-left-free-shipping-woocommerce/ "Free version")**)
+1. The settings page.
+2. The Back Button block in the editor.
 
 == Installation ==
 
 **Follow these simplified steps to get your plugin up and running:**
 
 **From the WordPress Admin Panel:**
-1. Navigate to “Plugins” > “Add New”.
+1. Navigate to "Plugins" > "Add New".
 2. Use the search bar and find the plugin using the exact name.
-3. Click “Install Now” for the desired plugin.
-4. Once the installation is finished, and click “Activate”.
+3. Click "Install Now" for the desired plugin.
+4. Once the installation is finished, and click "Activate".
 
 **Manual Installation Using FTP:**
 1. Download the desired plugin from WordPress.org.
 2. Using your preferred FTP client, upload the entire plugin folder to the /wp-content/plugins/ directory of your WordPress installation.
-3. Go to “Plugins” > “Installed Plugins” in your dashboard and click “Activate”.
+3. Go to "Plugins" > "Installed Plugins" in your dashboard and click "Activate".
 
 **Manual download & upload from the WordPress Admin Panel:**
 1. Download the desired plugin in a ZIP format.
-2. On your site, navigate to “Plugins” > “Add New” and click the “Upload Plugin” button.
-3. Choose the downloaded plugin file and click “Install Now.”
-4. After the installation is complete, click “Activate”.
+2. On your site, navigate to "Plugins" > "Add New" and click the "Upload Plugin" button.
+3. Choose the downloaded plugin file and click "Install Now."
+4. After the installation is complete, click "Activate".
 
 **Post-Activation:**
-Once activated, access the plugin's settings by navigating to the “WPFactory” menu and look for the relevant tab.
+Go to "WPFactory > Back Button" for the settings, or add the "Back Button" block, widget or shortcode to a page.
 
 == Changelog ==
+
+= 2.0.0 - 26/12/2026 =
+* Fix - Icons were shown as an empty box on sites whose theme has no icon font of its own.
+* Fix - Settings - A message now confirms that the settings were saved.
+* Fix - Settings - Users who can open the settings page can now also save it.
+* Fix - Widget - No title is left alone when the button is hidden.
+* Fix - Pro - Menu button - Menus called by ID, slug or name are now recognized.
+* Fix - Pro - Menu button - No empty menu item when the button is hidden.
+* Fix - Pro - Floating button - Margin of 0 is respected; quotes in the label are handled.
+* Feature - "Back Button" block.
+* Feature - "No earlier page" - Send visitors to an address you choose. `fallback` shortcode attribute added.
+* Feature - Pro - "No earlier page" - Hide the button for visitors who land directly on the page.
+* Dev - Settings page restyled.
+* Dev - Readme rewritten.
+* Dev - WPFactory Admin Menu - Library updated (to v1.1.4).
+* Dev - WPFactory Cross-Selling - Library updated (to v1.2.4).
+* Dev - WPFactory Key Manager - Library updated (to v1.1.2).
+* WordPress 5.6 or newer is required.
+* Tested up to: 7.2.
 
 = 1.8.0 - 05/10/2026 =
 * Dev - Output escaped.
@@ -251,6 +242,9 @@ Once activated, access the plugin's settings by navigating to the “WPFactory�
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 2.0.0 =
+Fixes missing icons, adds a block and a choice for visitors with no earlier page. Your settings are kept.
 
 = 1.0.0 =
 This is the first release of the plugin.

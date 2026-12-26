@@ -2,8 +2,10 @@
 /**
  * Plugin Name: Back Button Widget
  * Plugin URI: https://wpfactory.com/item/back-button-widget-wordpress-plugin/
- * Description: Back button widget for WordPress.
- * Version: 1.8.0
+ * Description: Add a back button with a block, a widget or a shortcode.
+ * Version: 2.0.0
+ * Requires at least: 5.6
+ * Requires PHP: 7.2
  * Author: WPFactory
  * Author URI: https://wpfactory.com
  * Text Domain: back-button-widget
@@ -51,7 +53,7 @@ if ( 'back-button-widget.php' === basename( __FILE__ ) ) {
 /**
  * Plugin version.
  */
-defined( 'ALG_BACK_BUTTON_WIDGET_VERSION' ) || define( 'ALG_BACK_BUTTON_WIDGET_VERSION', '1.8.0' );
+defined( 'ALG_BACK_BUTTON_WIDGET_VERSION' ) || define( 'ALG_BACK_BUTTON_WIDGET_VERSION', '2.0.0' );
 
 /**
  * Plugin file.

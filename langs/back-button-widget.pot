@@ -2,20 +2,21 @@
 # This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: Back Button Widget 1.8.0\n"
+"Project-Id-Version: Back Button Widget 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/back-button-widget\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-05T10:46:13+00:00\n"
+"POT-Creation-Date: 2026-12-26T11:58:18+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.11.0\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: back-button-widget\n"
 
 #. Plugin Name of the plugin
 #: back-button-widget.php
+#: includes/settings/class-alg-back-button-settings.php:151
 msgid "Back Button Widget"
 msgstr ""
 
@@ -26,7 +27,7 @@ msgstr ""
 
 #. Description of the plugin
 #: back-button-widget.php
-msgid "Back button widget for WordPress."
+msgid "Add a back button with a block, a widget or a shortcode."
 msgstr ""
 
 #. Author of the plugin
@@ -39,19 +40,21 @@ msgstr ""
 msgid "https://wpfactory.com"
 msgstr ""
 
-#: includes/alg-back-button-functions.php:68
-#: includes/alg-back-button-functions.php:121
-#: includes/class-alg-back-button-wp-widget.php:108
-#: includes/pro/class-alg-back-button-widget-pro.php:209
-#: includes/settings/class-alg-back-button-settings.php:466
+#: includes/alg-back-button-functions.php:69
+#: includes/alg-back-button-functions.php:159
+#: includes/class-alg-back-button-wp-widget.php:129
+#: includes/pro/class-alg-back-button-widget-pro.php:289
+#: includes/settings/class-alg-back-button-settings.php:641
+#: assets/js/alg-back-button-block.js:44
 msgid "Back"
 msgstr ""
 
-#: includes/class-alg-back-button-widget.php:168
+#: includes/class-alg-back-button-widget.php:199
+#: assets/js/alg-back-button-block.js:41
 msgid "Settings"
 msgstr ""
 
-#: includes/class-alg-back-button-widget.php:173
+#: includes/class-alg-back-button-widget.php:204
 msgid "Go Pro"
 msgstr ""
 
@@ -60,270 +63,416 @@ msgid "Add back button to your site."
 msgstr ""
 
 #: includes/class-alg-back-button-wp-widget.php:38
-#: includes/settings/class-alg-back-button-settings.php:62
-#: includes/settings/class-alg-back-button-settings.php:302
+#: includes/settings/class-alg-back-button-settings.php:94
+#: includes/settings/class-alg-back-button-settings.php:464
 msgid "Back Button"
 msgstr ""
 
-#: includes/class-alg-back-button-wp-widget.php:95
+#. Translators: %s: Link to the Pro version.
+#: includes/class-alg-back-button-wp-widget.php:110
+#, php-format
+msgid "You will need %s to use this option."
+msgstr ""
+
+#: includes/class-alg-back-button-wp-widget.php:116
 msgid "Title"
 msgstr ""
 
-#: includes/class-alg-back-button-wp-widget.php:99
+#: includes/class-alg-back-button-wp-widget.php:120
 msgid "Before button"
 msgstr ""
 
-#: includes/class-alg-back-button-wp-widget.php:103
+#: includes/class-alg-back-button-wp-widget.php:124
 msgid "After button"
 msgstr ""
 
-#: includes/class-alg-back-button-wp-widget.php:107
+#: includes/class-alg-back-button-wp-widget.php:128
+#: assets/js/alg-back-button-block.js:43
 msgid "Button label"
 msgstr ""
 
-#: includes/class-alg-back-button-wp-widget.php:111
+#: includes/class-alg-back-button-wp-widget.php:132
 msgid "Button HTML class"
 msgstr ""
 
 #. Translators: %s: HTML class example.
 #. Translators: %s: HTML style example.
-#: includes/class-alg-back-button-wp-widget.php:114
-#: includes/class-alg-back-button-wp-widget.php:123
+#: includes/class-alg-back-button-wp-widget.php:135
+#: includes/class-alg-back-button-wp-widget.php:144
+#, php-format
 msgid "E.g., try %s"
 msgstr ""
 
-#: includes/class-alg-back-button-wp-widget.php:120
+#: includes/class-alg-back-button-wp-widget.php:141
 msgid "Button HTML style"
 msgstr ""
 
-#: includes/class-alg-back-button-wp-widget.php:129
+#: includes/class-alg-back-button-wp-widget.php:150
+#: assets/js/alg-back-button-block.js:51
 msgid "Button type"
 msgstr ""
 
-#: includes/class-alg-back-button-wp-widget.php:133
-#: includes/settings/class-alg-back-button-settings.php:394
+#: includes/class-alg-back-button-wp-widget.php:154
+#: includes/settings/class-alg-back-button-settings.php:580
+#: assets/js/alg-back-button-block.js:54
 msgid "Button"
 msgstr ""
 
-#: includes/class-alg-back-button-wp-widget.php:134
+#: includes/class-alg-back-button-wp-widget.php:155
+#: assets/js/alg-back-button-block.js:55
 msgid "Simple text"
 msgstr ""
 
-#: includes/class-alg-back-button-wp-widget.php:138
+#: includes/class-alg-back-button-wp-widget.php:159
 msgid "Button JS function"
 msgstr ""
 
-#: includes/class-alg-back-button-wp-widget.php:147
+#: includes/class-alg-back-button-wp-widget.php:168
 msgid "Hide on front page"
 msgstr ""
 
-#: includes/class-alg-back-button-wp-widget.php:151
-#: includes/settings/class-alg-back-button-settings.php:337
-#: includes/settings/class-alg-back-button-settings.php:423
-#: includes/settings/class-alg-back-button-settings.php:447
-#: includes/settings/class-alg-back-button-settings.php:513
-#: includes/settings/class-alg-back-button-settings.php:561
+#: includes/class-alg-back-button-wp-widget.php:172
 msgid "No"
 msgstr ""
 
-#: includes/class-alg-back-button-wp-widget.php:152
-#: includes/settings/class-alg-back-button-settings.php:338
-#: includes/settings/class-alg-back-button-settings.php:424
-#: includes/settings/class-alg-back-button-settings.php:448
-#: includes/settings/class-alg-back-button-settings.php:514
-#: includes/settings/class-alg-back-button-settings.php:562
+#: includes/class-alg-back-button-wp-widget.php:173
 msgid "Yes"
 msgstr ""
 
-#: includes/class-alg-back-button-wp-widget.php:161
+#: includes/class-alg-back-button-wp-widget.php:182
 msgid "Hide on URL param"
 msgstr ""
 
-#: includes/class-alg-back-button-wp-widget.php:164
+#: includes/class-alg-back-button-wp-widget.php:185
 msgid "Param name"
 msgstr ""
 
-#: includes/class-alg-back-button-wp-widget.php:170
+#: includes/class-alg-back-button-wp-widget.php:191
 msgid "Param value"
 msgstr ""
 
-#: includes/settings/class-alg-back-button-settings.php:61
-#: includes/settings/class-alg-back-button-settings.php:101
+#: includes/settings/class-alg-back-button-settings.php:93
 msgid "Back Button Settings"
 msgstr ""
 
-#: includes/settings/class-alg-back-button-settings.php:296
+#: includes/settings/class-alg-back-button-settings.php:136
+msgid "Pro"
+msgstr ""
+
+#. Translators: %s: Version number.
+#: includes/settings/class-alg-back-button-settings.php:155
+#, php-format
+msgid "Version %s"
+msgstr ""
+
+#: includes/settings/class-alg-back-button-settings.php:160
+msgid "Documentation"
+msgstr ""
+
+#: includes/settings/class-alg-back-button-settings.php:161
+msgid "Support"
+msgstr ""
+
+#: includes/settings/class-alg-back-button-settings.php:175
+msgid "Add the back button to your menus"
+msgstr ""
+
+#: includes/settings/class-alg-back-button-settings.php:176
+msgid "A floating back button on every page"
+msgstr ""
+
+#: includes/settings/class-alg-back-button-settings.php:177
+msgid "Choose the corner and the distance from the edges"
+msgstr ""
+
+#: includes/settings/class-alg-back-button-settings.php:178
+msgid "Hide the button on the front page"
+msgstr ""
+
+#: includes/settings/class-alg-back-button-settings.php:179
+msgid "Hide it for visitors who land directly on a page"
+msgstr ""
+
+#: includes/settings/class-alg-back-button-settings.php:180
+msgid "Show or hide it by a word in the page address"
+msgstr ""
+
+#: includes/settings/class-alg-back-button-settings.php:184
+msgid "Do more with Pro"
+msgstr ""
+
+#: includes/settings/class-alg-back-button-settings.php:190
+msgid "Get the Pro version"
+msgstr ""
+
+#: includes/settings/class-alg-back-button-settings.php:257
+msgid "Unlock with Pro"
+msgstr ""
+
+#: includes/settings/class-alg-back-button-settings.php:458
 msgid "Widget"
 msgstr ""
 
 #. Translators: %1$s: Widget name, %2$s: Link.
-#: includes/settings/class-alg-back-button-settings.php:301
+#: includes/settings/class-alg-back-button-settings.php:463
+#, php-format
 msgid "The plugin creates \"%1$s\" widget in %2$s. You can add and configure it there."
 msgstr ""
 
-#: includes/settings/class-alg-back-button-settings.php:304
+#: includes/settings/class-alg-back-button-settings.php:466
 msgid "Appearance > Widgets"
 msgstr ""
 
-#: includes/settings/class-alg-back-button-settings.php:311
+#: includes/settings/class-alg-back-button-settings.php:473
+#: includes/settings/class-alg-back-button-settings.php:696
 msgid "Shortcode"
 msgstr ""
 
-#. Translators: %1$s: Shortcode name, %2$s: Shortcode example.
-#: includes/settings/class-alg-back-button-settings.php:316
-msgid "You can also add the button anywhere on your site with %1$s shortcode, e.g.: %2$s"
+#. Translators: %s: Shortcode name.
+#: includes/settings/class-alg-back-button-settings.php:478
+#, php-format
+msgid "You can also add the button anywhere on your site with the %s shortcode, for example:"
 msgstr ""
 
-#: includes/settings/class-alg-back-button-settings.php:326
+#: includes/settings/class-alg-back-button-settings.php:486
+msgid "Block"
+msgstr ""
+
+#: includes/settings/class-alg-back-button-settings.php:489
+msgid "In the block editor and in the Site Editor, add the \"Back Button\" block. You can set its label, alignment and colors there."
+msgstr ""
+
+#: includes/settings/class-alg-back-button-settings.php:494
+msgid "No earlier page"
+msgstr ""
+
+#: includes/settings/class-alg-back-button-settings.php:497
+msgid "Visitors who come from a search engine, a link in an email or a new tab have no earlier page on your site. Then the button leaves your site or does nothing. You can change that here, for all your back buttons."
+msgstr ""
+
+#: includes/settings/class-alg-back-button-settings.php:500
+msgid "Open this page instead"
+msgstr ""
+
+#. Translators: %1$s: Address example, %2$s: Address example.
+#: includes/settings/class-alg-back-button-settings.php:507
+#, php-format
+msgid "For example %1$s for the front page, or %2$s. If empty, the button works as before."
+msgstr ""
+
+#. Translators: %s: Shortcode example.
+#: includes/settings/class-alg-back-button-settings.php:514
+#, php-format
+msgid "For one button only: %s."
+msgstr ""
+
+#: includes/settings/class-alg-back-button-settings.php:520
+msgid "Hide the button"
+msgstr ""
+
+#: includes/settings/class-alg-back-button-settings.php:525
+msgid "Visitors without an earlier page do not see the button."
+msgstr ""
+
+#: includes/settings/class-alg-back-button-settings.php:530
 msgid "Menu Options"
 msgstr ""
 
-#: includes/settings/class-alg-back-button-settings.php:329
+#: includes/settings/class-alg-back-button-settings.php:534
 msgid "Here you can add the back button to your menu(s)."
 msgstr ""
 
-#: includes/settings/class-alg-back-button-settings.php:332
-#: includes/settings/class-alg-back-button-settings.php:442
+#: includes/settings/class-alg-back-button-settings.php:537
+#: includes/settings/class-alg-back-button-settings.php:626
 msgid "Enable section"
 msgstr ""
 
-#: includes/settings/class-alg-back-button-settings.php:348
-#: includes/settings/class-alg-back-button-settings.php:381
+#: includes/settings/class-alg-back-button-settings.php:544
+#: includes/settings/class-alg-back-button-settings.php:573
 msgid "Menu location(s)"
 msgstr ""
 
+#: includes/settings/class-alg-back-button-settings.php:550
+msgid "Your theme has no menu locations. Use the \"Back Button\" block instead."
+msgstr ""
+
 #. Translators: %s: Option name.
-#: includes/settings/class-alg-back-button-settings.php:357
-#: includes/settings/class-alg-back-button-settings.php:380
+#: includes/settings/class-alg-back-button-settings.php:554
+#: includes/settings/class-alg-back-button-settings.php:572
+#, php-format
 msgid "Alternatively you can use the \"%s\" option."
 msgstr ""
 
-#: includes/settings/class-alg-back-button-settings.php:358
-#: includes/settings/class-alg-back-button-settings.php:371
+#: includes/settings/class-alg-back-button-settings.php:555
+#: includes/settings/class-alg-back-button-settings.php:562
 msgid "Menu(s)"
 msgstr ""
 
-#. Translators: %s: Key name.
-#: includes/settings/class-alg-back-button-settings.php:363
-#: includes/settings/class-alg-back-button-settings.php:386
-msgid "You can select multiple menus by holding %s key."
-msgstr ""
-
-#: includes/settings/class-alg-back-button-settings.php:364
-#: includes/settings/class-alg-back-button-settings.php:387
-msgid "Ctrl"
-msgstr ""
-
-#: includes/settings/class-alg-back-button-settings.php:367
+#: includes/settings/class-alg-back-button-settings.php:558
 msgid "Button will be added as the last item in selected menu location(s)."
 msgstr ""
 
-#: includes/settings/class-alg-back-button-settings.php:390
+#: includes/settings/class-alg-back-button-settings.php:568
+msgid "You have no menus yet."
+msgstr ""
+
+#: includes/settings/class-alg-back-button-settings.php:576
 msgid "Button will be added as the last item in selected menu(s)."
 msgstr ""
 
 #. Translators: %s: Shortcode.
 #. Translators: %s: Item template.
 #. Translators: %s: Label text.
-#: includes/settings/class-alg-back-button-settings.php:401
-#: includes/settings/class-alg-back-button-settings.php:413
-#: includes/settings/class-alg-back-button-settings.php:465
-#: includes/settings/class-alg-back-button-settings.php:531
+#: includes/settings/class-alg-back-button-settings.php:587
+#: includes/settings/class-alg-back-button-settings.php:599
+#: includes/settings/class-alg-back-button-settings.php:640
+#: includes/settings/class-alg-back-button-settings.php:704
+#, php-format
 msgid "If empty, then the default value will be used: %s."
 msgstr ""
 
-#: includes/settings/class-alg-back-button-settings.php:406
+#: includes/settings/class-alg-back-button-settings.php:592
 msgid "Item template"
 msgstr ""
 
-#: includes/settings/class-alg-back-button-settings.php:418
+#: includes/settings/class-alg-back-button-settings.php:604
 msgid "Replace URL"
 msgstr ""
 
 #. Translators: %1$s: Link, %2$s: URL value.
-#: includes/settings/class-alg-back-button-settings.php:428
+#: includes/settings/class-alg-back-button-settings.php:611
+#, php-format
 msgid "This is an alternative method for adding the back button: add a \"Custom Link\" to your menu(s) (in %1$s), and set its \"URL\" to %2$s."
 msgstr ""
 
-#: includes/settings/class-alg-back-button-settings.php:429
+#: includes/settings/class-alg-back-button-settings.php:612
 msgid "Appearance > Menus"
 msgstr ""
 
-#: includes/settings/class-alg-back-button-settings.php:436
+#: includes/settings/class-alg-back-button-settings.php:619
 msgid "Floating Button Options"
 msgstr ""
 
-#: includes/settings/class-alg-back-button-settings.php:439
+#: includes/settings/class-alg-back-button-settings.php:623
 msgid "Here you can add the back button as a floating button."
 msgstr ""
 
-#: includes/settings/class-alg-back-button-settings.php:458
-#: includes/settings/class-alg-back-button-settings.php:519
+#: includes/settings/class-alg-back-button-settings.php:633
+#: includes/settings/class-alg-back-button-settings.php:692
 msgid "Label"
 msgstr ""
 
-#: includes/settings/class-alg-back-button-settings.php:470
+#: includes/settings/class-alg-back-button-settings.php:645
 msgid "Position"
 msgstr ""
 
-#: includes/settings/class-alg-back-button-settings.php:475
+#: includes/settings/class-alg-back-button-settings.php:651
 msgid "Bottom right"
 msgstr ""
 
-#: includes/settings/class-alg-back-button-settings.php:476
+#: includes/settings/class-alg-back-button-settings.php:652
 msgid "Bottom left"
 msgstr ""
 
-#: includes/settings/class-alg-back-button-settings.php:477
+#: includes/settings/class-alg-back-button-settings.php:653
 msgid "Top right"
 msgstr ""
 
-#: includes/settings/class-alg-back-button-settings.php:478
+#: includes/settings/class-alg-back-button-settings.php:654
 msgid "Top left"
 msgstr ""
 
-#: includes/settings/class-alg-back-button-settings.php:482
+#: includes/settings/class-alg-back-button-settings.php:658
 msgid "Horizontal margin"
 msgstr ""
 
 #. Translators: %s: Number of pixels.
-#: includes/settings/class-alg-back-button-settings.php:489
-#: includes/settings/class-alg-back-button-settings.php:502
+#: includes/settings/class-alg-back-button-settings.php:665
+#: includes/settings/class-alg-back-button-settings.php:678
+#, php-format
 msgid "If empty, then the default value will be used: %s px."
 msgstr ""
 
-#: includes/settings/class-alg-back-button-settings.php:492
-#: includes/settings/class-alg-back-button-settings.php:505
+#: includes/settings/class-alg-back-button-settings.php:668
+#: includes/settings/class-alg-back-button-settings.php:681
 msgid "pixels"
 msgstr ""
 
-#: includes/settings/class-alg-back-button-settings.php:495
+#: includes/settings/class-alg-back-button-settings.php:671
 msgid "Vertical margin"
 msgstr ""
 
-#: includes/settings/class-alg-back-button-settings.php:508
+#: includes/settings/class-alg-back-button-settings.php:684
 msgid "Set as shortcode"
 msgstr ""
 
 #. Translators: %s: Option name.
-#: includes/settings/class-alg-back-button-settings.php:518
+#: includes/settings/class-alg-back-button-settings.php:691
+#, php-format
 msgid "When enabled, \"%s\" option will be ignored."
 msgstr ""
 
 #. Translators: %1$s: Attribute name, %2$s: Class name.
-#: includes/settings/class-alg-back-button-settings.php:537
+#: includes/settings/class-alg-back-button-settings.php:710
+#, php-format
 msgid "Please note: %1$s shortcode attribute <strong>must</strong> include %2$s class."
 msgstr ""
 
-#: includes/settings/class-alg-back-button-settings.php:546
+#: includes/settings/class-alg-back-button-settings.php:719
 msgid "Font Awesome"
 msgstr ""
 
 #. Translators: %s: Shortcode example.
-#: includes/settings/class-alg-back-button-settings.php:551
+#: includes/settings/class-alg-back-button-settings.php:724
+#, php-format
 msgid "If you are not loading Font Awesome anywhere else on your site, and using icon in the button, e.g., %s, you can load it here."
 msgstr ""
 
-#: includes/settings/class-alg-back-button-settings.php:556
+#: includes/settings/class-alg-back-button-settings.php:729
 msgid "Load"
+msgstr ""
+
+#: assets/js/alg-back-button-block.js:62
+msgid "If there is no earlier page, open"
+msgstr ""
+
+#: assets/js/alg-back-button-block.js:63
+msgid "For visitors who land directly on this page. For example: /shop/. Empty: as in the plugin settings."
+msgstr ""
+
+#: assets/js/alg-back-button-block.js:72
+msgid "Colors"
+msgstr ""
+
+#: assets/js/alg-back-button-block.js:74
+msgid "Text"
+msgstr ""
+
+#: assets/js/alg-back-button-block.js:75
+msgid "Background"
+msgstr ""
+
+#: blocks/back-button/block.json
+msgctxt "block title"
+msgid "Back Button"
+msgstr ""
+
+#: blocks/back-button/block.json
+msgctxt "block description"
+msgid "A button that takes visitors back to the page they came from."
+msgstr ""
+
+#: blocks/back-button/block.json
+msgctxt "block keyword"
+msgid "back"
+msgstr ""
+
+#: blocks/back-button/block.json
+msgctxt "block keyword"
+msgid "go back"
+msgstr ""
+
+#: blocks/back-button/block.json
+msgctxt "block keyword"
+msgid "previous page"
 msgstr ""
