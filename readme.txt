@@ -4,7 +4,7 @@ Tags: back button, go back, back button block, previous page, back button widget
 Requires at least: 5.6
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -92,6 +92,13 @@ Yes: `[alg_back_button label="&larr; Back"]`.
 Go to "WPFactory > Back Button" for the settings, or add the "Back Button" block, widget or shortcode to a page.
 
 == Changelog ==
+
+= 2.0.1 - 28/12/2026 =
+* Fix - Links with `[alg_back_button type="href"]` in page content opened a page that does not exist.
+* Fix - Block - Theme colors that are not hex values (for example `rgb()`, `var()` or `color-mix()`) were ignored.
+* Fix - "No earlier page" - Addresses like `/` now stay inside WordPress when it is installed in a subfolder.
+* Fix - Pro - Menu button - The default menu item now lines up with the other items (for example in Astra).
+* Dev - WPFactory Key Manager - Library updated (to v1.1.3).
 
 = 2.0.0 - 26/12/2026 =
 * Fix - Icons were shown as an empty box on sites whose theme has no icon font of its own.
@@ -242,6 +249,9 @@ Go to "WPFactory > Back Button" for the settings, or add the "Back Button" block
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 2.0.1 =
+Fixes dead links, block colors, addresses in a subfolder and the look of the menu item.
 
 = 2.0.0 =
 Fixes missing icons, adds a block and a choice for visitors with no earlier page. Your settings are kept.

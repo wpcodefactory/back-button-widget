@@ -76,7 +76,7 @@ if ( ! function_exists( 'alg_back_button' ) ) {
 		);
 
 		// Where to go when there is no earlier page.
-		$fallback = esc_url( $args['fallback'], array( 'http', 'https' ) );
+		$fallback = esc_url( alg_back_button_get_page_address( $args['fallback'] ), array( 'http', 'https' ) );
 		if ( '' !== $fallback && 'href' !== $args['type'] ) {
 			$fallback = sprintf( ' data-alg-back-fallback="%s"', $fallback );
 			alg_back_button_enqueue_script();
@@ -114,6 +114,57 @@ if ( ! function_exists( 'alg_back_button' ) ) {
 	}
 }
 
+if ( ! function_exists( 'alg_back_button_get_page_address' ) ) {
+	/**
+	 * Get page address. When WordPress is in a subfolder, `/` is its front page, not the front page of the domain.
+	 *
+	 * @version 2.0.1
+	 * @since   2.0.1
+	 *
+	 * @param string $address Address, for example `/shop/`.
+	 *
+	 * @return string
+	 */
+	function alg_back_button_get_page_address( $address ) {
+		$address = trim( (string) $address );
+		$folder  = untrailingslashit( (string) wp_parse_url( get_option( 'home' ), PHP_URL_PATH ) );
+		if (
+			'' === $folder ||
+			0 !== strpos( $address, '/' ) ||
+			0 === strpos( $address, '//' ) ||
+			0 === strpos( trailingslashit( $address ), $folder . '/' )
+		) {
+			return $address;
+		}
+		return $folder . $address;
+	}
+}
+
+if ( ! function_exists( 'alg_back_button_fix_links' ) ) {
+	/**
+	 * Fix `<a href="[alg_back_button type='href']">` in content.
+	 *
+	 * WordPress removes `javascript:` from shortcodes in HTML attributes, and the link opens a page that does not exist.
+	 *
+	 * @version 2.0.1
+	 * @since   2.0.1
+	 *
+	 * @param string $content Content, after its shortcodes.
+	 *
+	 * @return string
+	 */
+	function alg_back_button_fix_links( $content ) {
+		if ( ! is_string( $content ) || false === strpos( $content, 'history.' ) ) {
+			return $content;
+		}
+		return preg_replace( '/(<a\s[^>]*?\bhref=["\'])(history\.(?:back\(\)|go\(-1\))["\'])/i', '$1javascript:$2', $content );
+	}
+}
+foreach ( array( 'the_content', 'widget_text', 'widget_text_content', 'widget_block_content', 'woocommerce_short_description' ) as $alg_back_button_filter ) {
+	add_filter( $alg_back_button_filter, 'alg_back_button_fix_links', 20 );
+}
+unset( $alg_back_button_filter );
+
 if ( ! function_exists( 'alg_back_button_enqueue_script' ) ) {
 	/**
 	 * Enqueue the script that opens another page when there is no earlier page to go back to.
@@ -136,7 +187,7 @@ if ( ! function_exists( 'alg_back_button_enqueue_script' ) ) {
 		);
 		wp_add_inline_script(
 			'alg-back-button',
-			'window.algBackButton = ' . wp_json_encode( array( 'fallback' => esc_url_raw( $url ) ) ) . ';',
+			'window.algBackButton = ' . wp_json_encode( array( 'fallback' => esc_url_raw( alg_back_button_get_page_address( $url ) ) ) ) . ';',
 			'before'
 		);
 	}

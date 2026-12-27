@@ -585,7 +585,7 @@ if ( ! class_exists( 'Alg_Back_Button_Settings' ) ) :
 					'desc'    => sprintf(
 						/* Translators: %s: Shortcode. */
 						__( 'If empty, then the default value will be used: %s.', 'back-button-widget' ),
-						'<code>' . esc_html( '[alg_back_button label="Back" type="simple"]' ) . '</code>'
+						'<code>' . esc_html( '[alg_back_button label="Back" type="simple" class="menu-link"]' ) . '</code>'
 					),
 				),
 				array(
@@ -597,7 +597,7 @@ if ( ! class_exists( 'Alg_Back_Button_Settings' ) ) :
 					'desc'    => sprintf(
 						/* Translators: %s: Item template. */
 						__( 'If empty, then the default value will be used: %s.', 'back-button-widget' ),
-						'<code>' . esc_html( '<li>%button%</li>' ) . '</code>'
+						'<code>' . esc_html( '<li class="menu-item">%button%</li>' ) . '</code>'
 					),
 				),
 				array(

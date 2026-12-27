@@ -74,7 +74,7 @@ if ( ! class_exists( 'Alg_Back_Button_Block' ) ) :
 				'color'      => 'color',
 				'background' => 'background-color',
 			) as $id => $property ) {
-				$color = ( isset( $attributes[ $id ] ) ? sanitize_hex_color( $attributes[ $id ] ) : '' );
+				$color = ( isset( $attributes[ $id ] ) ? $this->get_color( $attributes[ $id ] ) : '' );
 				if ( $color ) {
 					$style .= $property . ':' . $color . ';';
 				}
@@ -82,6 +82,7 @@ if ( ! class_exists( 'Alg_Back_Button_Block' ) ) :
 
 			$is_simple = ( isset( $attributes['type'] ) && 'simple' === $attributes['type'] );
 
+			add_filter( 'safecss_filter_attr_allow_css', array( $this, 'allow_color' ), 10, 2 );
 			$button = alg_back_button_shortcode(
 				array(
 					'label'    => ( isset( $attributes['label'] ) ? $attributes['label'] : '' ),
@@ -91,6 +92,7 @@ if ( ! class_exists( 'Alg_Back_Button_Block' ) ) :
 					'fallback' => ( isset( $attributes['fallback'] ) ? $attributes['fallback'] : '' ),
 				)
 			);
+			remove_filter( 'safecss_filter_attr_allow_css', array( $this, 'allow_color' ), 10 );
 			if ( '' === $button ) {
 				return '';
 			}
@@ -103,6 +105,49 @@ if ( ! class_exists( 'Alg_Back_Button_Block' ) ) :
 			);
 
 			return '<div ' . $atts . '>' . $button . '</div>';
+		}
+
+		/**
+		 * Get a safe CSS color. Themes also use colors like `rgb()`, `var()` and `color-mix()` in their palettes.
+		 *
+		 * @version 2.0.1
+		 * @since   2.0.1
+		 *
+		 * @param string $color Color.
+		 *
+		 * @return string Empty if this is not a color.
+		 */
+		public function get_color( $color ) {
+			$color = ( is_string( $color ) ? trim( $color ) : '' );
+			if ( preg_match( '/^(#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})|[a-z]+)$/i', $color ) ) {
+				return $color;
+			}
+			return (
+				preg_match( '/^(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix|var)(\((?:[a-z0-9\s.,%#\/+_-]|(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix|var|calc)(?1))*\))$/i', $color ) ?
+				$color :
+				''
+			);
+		}
+
+		/**
+		 * Let WordPress keep the colors that `get_color()` accepts in the style of the button.
+		 *
+		 * @version 2.0.1
+		 * @since   2.0.1
+		 *
+		 * @param bool   $allow Whether the CSS is allowed.
+		 * @param string $css   One CSS declaration.
+		 *
+		 * @return bool
+		 */
+		public function allow_color( $allow, $css ) {
+			return (
+				$allow ||
+				(
+					preg_match( '/^\s*(?:background-)?color\s*:(.+)$/is', $css, $matches ) &&
+					'' !== $this->get_color( $matches[1] )
+				)
+			);
 		}
 	}
 

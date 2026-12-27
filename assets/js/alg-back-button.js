@@ -10,7 +10,7 @@
 ( function ( window, document ) {
 	'use strict';
 
-	var buttons = '.alg_back_button_simple, .alg_back_button_input, a[href="javascript:history.back()"]';
+	var buttons = '.alg_back_button_simple, .alg_back_button_input, a[href="javascript:history.back()"], a[href="javascript:history.go(-1)"]';
 
 	// Did the visitor see another page of this site before this one, in this tab?
 	function hasEarlierPage() {
